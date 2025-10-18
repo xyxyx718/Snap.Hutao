@@ -6,6 +6,7 @@ using Snap.Hutao.Core.Setting;
 using Snap.Hutao.Service.Game.Island;
 using Snap.Hutao.Service.Game.Launching.Context;
 using Snap.Hutao.Service.Notification;
+using System.Collections.Generic;
 using System.IO;
 using Windows.Storage;
 
@@ -27,9 +28,35 @@ internal sealed class LaunchExecutionArbitraryLibraryHandler : AbstractLaunchExe
     {
         ApplicationDataCompositeValue value = LocalSetting.Get<ApplicationDataCompositeValue>(SettingKeys.LaunchExecutionArbitraryLibrary, []);
 
+        HashSet<string> candidatePaths = new(StringComparer.OrdinalIgnoreCase);
+
         foreach ((_, object path) in value)
         {
-            string pathString = path.ToString() ?? string.Empty;
+            string pathString = (path as string)?.Trim() ?? string.Empty;
+            if (!string.IsNullOrEmpty(pathString))
+            {
+                candidatePaths.Add(pathString);
+            }
+        }
+
+        string fallbackListPath = Path.Combine(HutaoRuntime.DataDirectory, "LaunchExecutionArbitraryLibrary.txt");
+        if (File.Exists(fallbackListPath))
+        {
+            foreach (string line in File.ReadLines(fallbackListPath))
+            {
+                string pathString = line.Trim();
+
+                if (string.IsNullOrEmpty(pathString) || pathString.StartsWith('#') || pathString.StartsWith("//", StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                candidatePaths.Add(pathString);
+            }
+        }
+
+        foreach (string pathString in candidatePaths)
+        {
             try
             {
                 // File.Exists handles null/empty/whitespace first
