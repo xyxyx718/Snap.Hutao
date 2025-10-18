@@ -86,8 +86,14 @@ Snap Hutao uses [Crowdin](https://translate.hut.ao/) as a client text translatio
 
 ## 🤝 社区 / Community
 
-- 💬 [Discord](https://discord.gg/CcH5XtDtvR)  
-- 💬 [QQ 群: 567908135](https://qm.qq.com/q/WJKykrY9W)  
+- 💬 [Discord](https://discord.gg/CcH5XtDtvR)
+- 💬 [QQ 群: 567908135](https://qm.qq.com/q/WJKykrY9W)
+
+---
+
+## 📚 额外文档 / Additional Guides
+
+- [配置自定义注入 DLL / Configure Custom Injection DLLs](docs/launch-execution-arbitrary-library.md)
 
 ---
 
